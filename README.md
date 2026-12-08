@@ -6,7 +6,7 @@ VitaGraph is a final-year B.Tech Computer Science and Engineering project for ex
 
 | Upload and ingestion | Knowledge graph | Measurement timeline |
 | --- | --- | --- |
-| ![VitaGraph upload screen](docs/media/upload.png) | ![VitaGraph knowledge graph](docs/media/knowledge-graph.png) | ![VitaGraph measurement timeline](docs/media/timeline.png) |
+| ![VitaGraph upload screen](docs/media/upload-and-ingestion.png) | ![VitaGraph knowledge graph](docs/media/knowledge-graph.png) | ![VitaGraph measurement timeline](docs/media/timeline.png) |
 
 - [Report ingestion walkthrough](site%20design/public/assets/stages/process.mp4)
 - [Knowledge graph demo](docs/media/knowledge-graph.mp4)
