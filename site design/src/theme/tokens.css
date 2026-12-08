@@ -1,0 +1,194 @@
+/* VitaGraph Modernist design tokens.
+   Character: flat, architectural, Archivo only, ink on light ground, red accent, zero radii.
+   Legacy token names are kept so every screen re-themes. */
+:root {
+  /* New canonical tokens */
+  --color-bg: #f3f2f2;
+  --color-surface: #eae9e9;
+  --color-text: #201e1d;
+  --color-accent: #ec3013;
+  --color-divider: color-mix(in srgb, #201e1d 40%, transparent);
+  --color-neutral-100: #f8f4f4;
+  --color-neutral-200: #eae7e7;
+  --color-neutral-300: #d7d3d3;
+  --color-neutral-400: #bab6b6;
+  --color-neutral-500: #9b9797;
+  --color-neutral-600: #7d7979;
+  --color-neutral-700: #605d5d;
+  --color-neutral-800: #444141;
+  --color-neutral-900: #2d2b2b;
+  --color-accent-100: #fff2ef;
+  --color-accent-200: #ffe0d9;
+  --color-accent-300: #ffc4b8;
+  --color-accent-400: #ff9783;
+  --color-accent-500: #ff563c;
+  --color-accent-600: #dd2b0f;
+  --color-accent-700: #ae1800;
+  --color-accent-800: #7c1405;
+  --color-accent-900: #4d170e;
+  --font-body: "Archivo", system-ui, sans-serif;
+  --font-heading: "Archivo", system-ui, sans-serif;
+  --font-heading-weight: 800;
+  --font-data: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --shadow-sm: 0 1px 2px color-mix(in srgb, #2d2b2b 14%, transparent);
+  --shadow-md: 0 3px 10px color-mix(in srgb, #2d2b2b 16%, transparent);
+  --shadow-lg: 0 12px 32px color-mix(in srgb, #2d2b2b 22%, transparent);
+  --accent-ink: #ae1800;
+
+  /* Legacy names, remapped (these are the ones existing components read) */
+  --ink-900: var(--color-bg);        /* canvas */
+  --ink-800: var(--color-neutral-100);/* reading surface: cards, inputs */
+  --ink-700: var(--color-surface);   /* well */
+  --ink-600: var(--color-neutral-300);/* stronger well */
+  --line-strong: var(--color-divider);
+  --line-faint: color-mix(in srgb, #201e1d 18%, transparent);
+  --line-control: #7d7979;           /* 3:1 on bg */
+  --bone: var(--color-text);
+  --dim: var(--color-neutral-700);
+  --faint: var(--color-neutral-700);
+  --accent: var(--color-accent);       /* primary action fill: the brand red, as in the reference. Red TEXT uses --accent-ink / --color-accent-700 */
+  --accent-hover: var(--color-accent-600);
+  --on-accent: #000;
+  --on-accent-active: var(--color-bg);
+  --agent-on-accent: var(--on-accent);
+  --color-overlay: #201e1d;
+  --muted-on-inverted: var(--color-neutral-400);
+  /* Original server document colours, retained for presentation-only recolouring. */
+  --document-ink: #201e1d;
+  --document-bg: #f3f2f2;
+  --document-band: #eae9e9;
+  --document-grid: #cfcdcd;
+  --document-muted: #605d5d;
+  --document-accent: #ec3013;
+  --preview-dark-bg: #201e1d;
+  --preview-dark-text: #f3f2f2;
+  --preview-dark-surface: #2d2b2b;
+  --preview-dark-rule: #7d7979;
+  --preview-dark-muted: #bab6b6;
+  --preview-dark-accent: #ff9783;
+  --preview-light-accent: #ae1800;
+  --focus: var(--color-accent);      /* focus ring uses the bright red */
+  --link: var(--color-accent-700);
+  --verdigris: #3B6A53;
+  --ochre: #C58A43;
+  --ochre-ink: #7F5416;
+  --madder: var(--accent-ink);
+  --cornflower: var(--color-neutral-700);
+  --lilac: var(--color-neutral-700);
+  --paper: var(--color-neutral-100);
+  --paper-ink: var(--color-text);
+  --paper-fold: var(--color-neutral-300);
+  --text-main: var(--color-text);
+  --text-muted: var(--color-neutral-700);
+  --text-on-primary: var(--on-accent);
+  --chrome: var(--color-surface);
+  --chrome-line: var(--color-divider);
+  --titanium-mist: var(--color-bg);
+  --alloy-surface: var(--color-surface);
+  --steel-fog: var(--color-neutral-300);
+  --deep-petrol: var(--accent-ink);
+  --jade-slate: #3B6A53;
+  --solar-bronze: #C58A43;
+  --r-4: 0;
+  --r-6: 0;
+  --r-10: 0;
+  --r-14: 0;
+  --r-pill: 0;
+  --shadow-3d: none;
+  --shadow-3d-sm: none;
+  --shadow-float: var(--shadow-lg);
+  --shadow-floating: var(--shadow-lg);
+
+  --t-fast: 120ms;
+  --t-med: 240ms;
+  --ease: cubic-bezier(.2, .7, .3, 1);
+
+  /* Motion tokens (§M2.1) */
+  --m-instant: 80ms;
+  --m-micro: 120ms;
+  --m-quick: 180ms;
+  --m-base: 240ms;
+  --m-deliberate: 360ms;
+  --m-settle: 480ms;
+  --m-cinematic: 720ms;
+  --m-ambient: 8000ms;
+  --m-ring: 1200ms;
+
+  /* Named easings (§M2.2, MS-13) */
+  --ease-servo: cubic-bezier(0.32, 0, 0.24, 1);
+  --ease-detent: cubic-bezier(0.30, 0.80, 0.20, 1);
+  --ease-glide: cubic-bezier(0.40, 0, 0.20, 1);
+  --ease-needle: cubic-bezier(0.70, 0, 0.30, 1);
+  --ease-paper: cubic-bezier(0.16, 1, 0.30, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-ink: cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* One global palette; aliases above resolve again when these root values change. */
+:root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --color-bg: #201e1d;
+  --color-surface: #2d2b2b;
+  --color-text: #f3f2f2;
+  --color-divider: color-mix(in srgb, #f3f2f2 28%, transparent);
+  --color-neutral-100: #2d2b2b;
+  --color-neutral-200: #444141;
+  --color-neutral-300: #605d5d;
+  --color-neutral-400: #7d7979;
+  --color-neutral-500: #9b9797;
+  --color-neutral-600: #bab6b6;
+  --color-neutral-700: #bab6b6;
+  --color-neutral-800: #eae7e7;
+  --color-neutral-900: #f3f2f2;
+  --color-accent-100: color-mix(in srgb, #ec3013 12%, #201e1d);
+  --color-accent-200: color-mix(in srgb, #ec3013 24%, #201e1d);
+  --color-accent-300: #ffc4b8;
+  --color-accent-400: #ff9783;
+  --color-accent-600: #ff563c;
+  --color-accent-700: #ff9783;
+  --color-accent-800: #ffc4b8;
+  --color-accent-900: #ffe0d9;
+  --accent-ink: var(--color-accent-700);
+  --on-accent-active: #000;
+  --muted-on-inverted: #605d5d;
+  --line-faint: color-mix(in srgb, #f3f2f2 18%, transparent);
+  --verdigris: #79b8a6;
+  --ochre: #d9a441;
+  --ochre-ink: #d9a441;
+  --jade-slate: #79b8a6;
+  --solar-bronze: #d9a441;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 25%);
+  --shadow-md: 0 3px 10px rgb(0 0 0 / 30%);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 40%);
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+/* Reduced motion token collapse (§M2.1) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --m-instant: 80ms;
+    --m-micro: 0ms;
+    --m-quick: 0ms;
+    --m-base: 0ms;
+    --m-deliberate: 0ms;
+    --m-settle: 0ms;
+    --m-cinematic: 0ms;
+    --m-ambient: 0ms;
+    --m-ring: 0ms;
+  }
+}
+
+/* Shared chrome follows the selected app theme. */
+.chrome-dark {
+  color-scheme: inherit;
+}

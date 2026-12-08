@@ -1,0 +1,16 @@
+# Local environment, runtime data, and generated files
+.env
+.env.*
+!.env.example
+*.env
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+vitagraph/backend/data/
+node_modules/
+dist/
+*.tsbuildinfo
+*.log
