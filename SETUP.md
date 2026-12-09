@@ -232,6 +232,10 @@ Everything above runs without an AI model. The **AI Agent** page and AI summarie
 
 Then turn on **Settings → Privacy and answers → Send retrieved passages to the AI model**.
 
+**Without an AI model** the header shows **AI explanations off**, and the AI Agent answers only by quoting report passages that closely match the words of the question. Specific questions work, for example *What is the LDL cholesterol?* or *Which values are flagged high?*. Broad requests such as *Summarize this report* contain no test names, so they match nothing and get the answer *The uploaded reports do not contain enough information…*. This is expected offline behaviour, not an installation error. Connect a model as described above to get summaries.
+
+Each computer needs its own AI connection. The key lives only in that computer's `vitagraph/backend/.env` (written by **Settings → AI connection**), and that file is never committed, so a fresh clone always starts with AI off.
+
 ## 8. Run the checks
 
 From `vitagraph/backend` (about 6 minutes; the tests use a temporary data folder and do not touch your data):
@@ -286,5 +290,6 @@ To stop either one, press **Ctrl + C** in its terminal. To start with empty data
 | **Load demo** fails the first time | The embedding model could not download. Check the internet connection and try again. |
 | Scanned PDF pages come out empty | Install the OCR engine: `.\.venv\Scripts\python.exe -m pip install rapidocr-onnxruntime`, then restart the backend. |
 | AI Agent says the AI service is off | This is expected without an AI model. See [section 7](#7-optional-connect-an-ai-model-for-the-ai-agent). |
+| *Summarize this report* answers "The uploaded reports do not contain enough information…" on a new computer but works on another | The new computer has no AI model connected (the header shows **AI explanations off**). Offline answers only quote passages that match the question's words. Ask about a specific value, or connect a model in **Settings → AI connection** ([section 7](#7-optional-connect-an-ai-model-for-the-ai-agent)). |
 
 VitaGraph is an educational project for organizing health-report evidence. It does not diagnose, treat or give medical advice.
